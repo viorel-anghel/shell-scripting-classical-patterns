@@ -8,9 +8,9 @@ do
   # do things with $line
 done
 ```
-you will sometimes need to split the `$line` inside the while loop. 
+you will sometimes need to split `$line` inside the `while` loop. 
 
-Let me give you an example. A normal `/etc/passwd` file looke like this:
+Let me give you an example. A normal `/etc/passwd` file looks like this:
 ```
 root:x:0:0:root:/root:/bin/bash
 daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
@@ -19,14 +19,14 @@ sys:x:3:3:sys:/dev:/usr/sbin/nologin
 [...]
 vang:x:1000:1000:Viorel Anghel,,,:/home/vang:/bin/bash
 ```
-Let's say you want to process it line by line and count how many users with UID>0 have the login shell `/bin/bash`. 
+Let's say you want to process it line by line and count how many users with UID > 0 have the login shell `/bin/bash`. 
 
-First, observe we have more that one piece of information on a line. 
-You can read about this file format on `man 5 passwd`. For our exercise we just need to understand this:
+First, note that a line contains more than one piece of information. 
+You can read about this file format in `man 5 passwd`. For our exercise we just need to understand this:
 - on a line, fields are separated by `:`
-- the UID is the 3rd field, the shell is the 7th field
+- the UID is the third field, and the shell is the seventh field
 
-For splitting arguments, we will use the `cut` command (see previous chapter on useful external commands. 
+To split a line, we will use the `cut` command (see the previous chapter on useful external commands). 
 
 Let's start:
 ```
@@ -43,13 +43,13 @@ done </etc/passwd
 echo $n
 ```
 
-There are many other ways to solve the exercise, what I wanted to mark here is the usage of `cut` command, 
+There are many other ways to solve this exercise, but what I wanted to highlight here is the use of the `cut` command, 
 with `-d:` to denote the separator and `-f3` to denote which field to *cut*.
 
-## When cut is not enough
+## When `cut` is not enough
 
-A special case when `cut` is not working is when the tokens are separated by one *or more*
-occurence of the separator:
+A special case where `cut` does not work is when the tokens are separated by one *or more*
+occurrences of the separator:
 ```
 # cut example with : as separator
 line="one:two::three:::four"
@@ -65,11 +65,11 @@ two
 three
 ```
 
-If the example above seems to be unnatural, think about a html or markdown document where you have words separated
-by one *or more spaces*: `some text here` is rendered in the same way as ``some  text    here`, there is no guarantee
-the words are separated by exactly one space.
+If the example above seems unnatural, think about an HTML or Markdown document where you have words separated
+by one *or more spaces*: `some text here` is rendered in the same way as `some  text    here`; there is no guarantee
+that the words are separated by exactly one space.
 
-Another case is when the command output is formatted in a nice tabelar style. For example this one:
+Another case is when the command output is formatted in a neat tabular style. For example, this one:
 ```
 $ root@pve01:~# lvs
   LV               VG  Attr       LSize    Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
@@ -82,26 +82,24 @@ $ root@pve01:~# lvs
 [...]
 ```
 
-## Solution one - awk
+For the next examples, I will assume you have a file named `lvs.txt`, similar to the one above. There is an example
+[here](lvs.txt).
 
-One ideea would be to use `awk` to parse arguments:
+## Solution: read more variables
+
+If you are interested in a limited number of tokens, you can add more variable names to `read`, for example:
 ```
-$ cat <<EoF | awk '{ print $1, $2 }'
-  data             pve twi-aotz-- <167.06g             11.02  1.32
-  root             pve -wi-ao----   50.00g
-EoF
+cat lvs.txt | while read LV VG Attr Lsize REST
+do 
+  echo "$LV $VG $Lsize"
+  # do things with $LV, $VG, $Lsize, $REST
+done
+```
 
-# resulting in
-data pve
-root pve
-``
+## Solution: `sed` to collapse separators into one
 
-but this would be a pretty sad use of `awk`, which deserves more.
-
-## Solution two - sed
-
-Another option would be to collapse one or more the separators into a single one, using 
-`sed` and a regular expressions:
+Another option would be to collapse one or more separators into a single one, using 
+`sed` and a regular expression:
 ```
 $ sed -E 's/[ \t]+/ /g' lvs.txt
  LV VG Attr LSize Pool Origin Data% Meta% Move Log Cpy%Sync Convert
@@ -116,36 +114,33 @@ $ sed -E 's/[ \t]+/ /g' lvs.txt
  vm-103-disk-0 pve Vwi-aotz-- 100.00g data 3.99 
 ```
 Some quick explanation for this:
-- sed -E -= using extended regular expressions
-- s/.../.../ -- in sed this is the standard search and replace
-- g at the end -- global i.e. do not stop at first occurence
-- [ \t] -- character class, matches any single character from list
-- + -- one or more occurences of the previous thing
+- `sed -E` — use extended regular expressions
+- `s/.../.../` — in `sed`, this is the standard search and replace
+- `g` at the end — global, i.e. do not stop at the first occurrence on the line
+- `[ \t]` — character class, matches any single character from the list (in this case space and tab)
+- `+` — one or more occurrences of the preceding element
 
-This solution works even if the separators are not whitespaces, by adapting the regular expression.
+This solution works even if the separators are not whitespace, by adapting the regular expression.
 
-You can read more on regular expressions on `man grep` -> *REGULAR EXPRESSIONS*. 
+You can read more about regular expressions in `man grep`, under *REGULAR EXPRESSIONS*. 
 
-
-## Solution three - using the bash parser
+## Solution: the Bash parser
 
 When the separators are whitespace (one or more), we have a really nice solution
-using the bash script parser, the one used to split arguments in the command line!
+using Bash's own parser, the one used to split arguments on the command line!
 
-You can do this with the command `set $line` which will set the positional arguments $1, $2, etc.
+You can do this with the command `set -- $line`, which will set the positional parameters `$1`, `$2`, etc.
 You can confirm this with `help set`: 
 
-__ Set or unset values of shell options *and positional parameters*. __
+> Set or unset values of shell options *and positional parameters*.
 
-To be more precise, I'm using it like this: `set -- $line` which avoids some problems where the variable `$line` 
-has words starting with `-`. As with many other commands, `--` means we have finished with options (those are the one
-starting with `-` or `--`) and what is left are only arguments.
+To be more precise, I'm using `set -- $line` (with `--`), which avoids problems when `$line` 
+contains words starting with `-`. As with many other commands, `--` means we have finished with options (the ones
+starting with `-` or `--`) and what is left is only the arguments.
 
-For a clear and complete example, let's assume we have a file this that `lvs` output shown above:
+For your convenience, let's repeat the input file `lvs.txt` (this was obtained on one of my systems with a simple `lvs > lvs.txt`):
+
 ```
-# lvs > lvs.txt
-# repeated for convenience
-# $ cat lvs
  LV               VG  Attr       LSize    Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
   base-100-disk-0  pve Vri---tz-k    8.00g data                                               
   base-101-disk-0  pve Vri---tz-k    4.00m data                                               
@@ -156,21 +151,25 @@ For a clear and complete example, let's assume we have a file this that `lvs` ou
   vm-101-cloudinit pve Vwi-a-tz--    4.00m data        9.38                                   
   vm-102-disk-0    pve Vwi-aotz--   20.00g data        52.44                                  
   vm-103-disk-0    pve Vwi-aotz--  100.00g data        3.99                        
-###
+```
 
+Now the script using `set -- $line`:
+
+```
 cat lvs.txt | while read line
 do
   set -- $line
-  LV=$1      # i'm defining variables with the
+  LV=$1      # I'm defining variables with the
   VG=$2      # same name as columns in output!
   Lsize=$4
   echo "$LV $VG $Lsize"
 
   # do some other smart stuff with the information
-
 done
 ```
+
 The output will be as expected:
+
 ```
 LV VG LSize
 base-100-disk-0 pve 8.00g
@@ -184,10 +183,9 @@ vm-102-disk-0 pve 20.00g
 vm-103-disk-0 pve 100.00g
 ```
 
-If your shell script is using command line arguments, you must do something with them before using `set`.
+If your shell script is using command-line arguments, you must save them before using `set`.
 
-At first it seemed like you the same `set ...` even if the separator is 
-not whitespaces, by setting the bash internal variable `IFS` (Internal fields separator). 
-Unfortunately, in this the case consecutive delimiters 
-are NOT collapsed into one, so is not so much fun.
-
+At first, it seems you could use the same `set -- $line` even when the separator is 
+not whitespace, by setting Bash's internal variable `IFS` (Internal Field Separator). 
+Unfortunately, in this case consecutive delimiters 
+are NOT collapsed into one, so it isn't much fun.
