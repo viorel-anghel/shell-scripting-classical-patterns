@@ -26,8 +26,16 @@ I'm not using some modern Bash constructs, for various reasons:
 - Pattern matching — I'm fine with `grep` and `sed`, thank you. If you want to explore this, see `man bash`, *Pattern Matching*.
 - `[[ ... ]]` — the shell's internal expression evaluator. I'm fine with the old (external) `test` (also known as `[`). If you need this, see `man bash`, *CONDITIONAL EXPRESSIONS*.
 
+## AI notice
+
+I used AI to help with the English language and copyedits. 
+To be honest, in some cases it also spotted some technical errors.
+
+I don't really know which model it was, and I don't think that matters here.
+Any errors that remain are mine.
+
 ## Whoami
 
-Viorel Anghel a.k.a. Vang, professional Linux system administrator for many years, then converted to DevOps, cloud engineering, and whatever other names are popular nowadays. One of the first members of the [Romanian Linux Users Group](https://www.rlug.org). Certified in Red Hat, AWS, and Kubernetes (all expired, of course). Lately, I've been leading, mentoring, and working with a team of DevOps engineers at [eSolutions.tech](https://esolutions.tech).
+Viorel Anghel a.k.a. Vang, professional Linux system administrator for many years, then converted to DevOps, cloud engineering, and whatever other names are popular nowadays. One of the first members of the [Romanian Linux Users Group](https://www.lug.ro). Certified in Red Hat, AWS, and Kubernetes (all expired, of course). Lately, I've been leading, mentoring, and working with a team of DevOps engineers at [eSolutions.tech](https://esolutions.tech).
 
 
