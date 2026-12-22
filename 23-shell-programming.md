@@ -2,14 +2,18 @@
 
 The shell can also be used as a programming language, 
 by writing shell commands in a file and then running that file
-through the shell. As in any (procedural) programming language, we'll have:
+through the shell. 
+
+
+As in any (procedural) programming language, we'll have:
 - variables
 - sequential operations
-- conditionals
+- conditional instructions
 - loops
 - functions (or procedures)
 
-But the shell also has some special constructs like:
+Besides the redirects and pipelines (see previous chapter), 
+the shell also has some special constructs like:
 - Command substitution
 - Arithmetic expansion
 - Environment variables
@@ -37,6 +41,9 @@ which shows one important thing: the shell treats one or more spaces as a separa
 `a = 1` means execute command `a` with arguments `=`, `1`. This is where the shell differs from other programming languages: if it encounters a word that is not a built-in command, it will try to use it
 as an external command, searching for it in `$PATH`.
 
+The modern `bash` also has arrays and and associative arrays (hash map or *dictionaries* in Python).
+I prefer not to use those (!?) and I will discuss this later.
+
 ## Command substitution
 In this example there is a special assignment in shell scripting, named *command substitution*:
 `a=$( date )`. The shell is running the command `date` and the output will be assigned to the variable.
@@ -45,17 +52,17 @@ Many years ago, backticks were used for this technique, like this: `a=`date``. F
 this syntax, which was extremely hard to read, has been abandoned.
 
 ## Arithmetic expansion
-The shell uses integer arithmetic, for example: `a=$(( 1 + 2 ))`.
+The shell have integer arithmetic, for example: `a=$(( 1 + 2 ))`.
 
-In general this is enough, but if you really need floating point, you can use `bc`
-(which is a command line calculator), for example:
+In general this is enough, but if you really need floating point, you can use `bc`,
+which is a command line calculator in which you can specify the number of decimals with `scale`:
 ```
 $ a=1
 $ b=2
-$ echo $(( $a / $b ))
+$ echo $(( $a / $b ))  # integer arithmetic
 0
 
-$ echo "scale=2; $a / $b " | bc
+$ echo "scale=2; $a / $b " | bc  # scale=2 -> exactly 2 decimal places
 .50
 ```
 
@@ -274,7 +281,10 @@ two
 ```
 
 `$#` will give the number of positional parameters in decimal.
-You can find more like this on `man bash` -> *Special Parameters*.
+But you can process all of them, no matter how many with a simple
+`for i in $* ...`.
+
+You can read more on `man bash` -> *Special Parameters*.
 
 
 

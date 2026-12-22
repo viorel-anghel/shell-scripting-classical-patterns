@@ -6,6 +6,6 @@
 3. Useful external commands
 4. The magic *while read line* loop
 5. Splitting lines
-6. Gotchas in *while read line* loop
-7. Passing arguments to scripts
+6. Passing arguments to scripts
+7. A complete and commented example
 

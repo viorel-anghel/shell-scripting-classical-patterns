@@ -1,0 +1,8 @@
+# backup-config file
+# columns in order
+# host  port  user  dir1...
+
+server1        22    root        /etc /root
+server2        6922  backup_user /backup
+
+remote-server  22    root        /etc /root /var/www

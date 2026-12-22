@@ -19,8 +19,9 @@ Everyone knows `cat file` will show a file on terminal. But why is this name?
 What it has to do with cats?
 
 The name comes from *conCATenate* and it means this command concatenate files. 
-How exactly? 
-With the simple shell scripting redirect: `cat file1 file2 >file_result`. 
+How exactly? Well, `cat` is sending the files to STDOUT, 
+then with a simple redirect you concatenate them: 
+`cat file1 file2 >file_result`. 
 
 ## Head and tail
 TBD
