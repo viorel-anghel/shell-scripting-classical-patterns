@@ -28,7 +28,7 @@ After you finish making fun of *the useless use of cat award*, let's decipher th
 - and the pipe is sending that to `while` which is executing
 - `read line` - this reads a line from STDIN, assing the variable with that line
 - and is setting the *exit code* to 0 (true) if succesful
-- the commands inside while loop are executed
+- the commands inside while loop are executed, with variable `$line` set to a line of text
 - until the `read line` will fail at the end of the file, exiting the loop
 
 In this case, the whole stuff may be written like this:
@@ -44,12 +44,16 @@ with the same effect, the `while read` is reading from STDIN which now is redire
 I find this to be less readable, especially if the while loop has many lines inside
 and this is why I preffer the first variant even if sometimes `cat` is useless. 
 Also if instead of a file you are processing a command, you will use the first option:
+
 ```
 ps -ef | grep apache | while read line
 do
-  # echo $line
+  echo $line
   # do something with this information
+  # ...
+done
 ```
+
 In this example you list all running processes, select only lines containing `apache`
 and then process them one by one. 
 
@@ -79,12 +83,12 @@ do
 done < <(ps -ef)
 echo "total lines $i"
 ```
-Note in the line `done...` the spacing is important, the '<` is first a normal redirect 
+Note in the line `done...` the spacing is important, the first `<` is a normal redirect 
 then space separator then 
 a process substitution with <(...). See `man bash` -> *Process substitution*.
 
 An uglier option would be to use a temporary file for the variable `i`.
-Fortunately, you won't need to *export* variables outside the loop.
+Fortunately, you won't need too often to *export* variables outside the loop.
 
 ## Troubles with interactive processing
 
@@ -107,7 +111,7 @@ do
   read tmp
 done
 ```
-and you see the screen scrolling line before ;-)
+and you see the screen scrolling fast as before ;-)
 
 Remember the whole while loop has the STDIN redirected and is reading from the pipe, 
 and so is the `read tmp`.
@@ -130,15 +134,18 @@ do
 done
 ```
 If you have more than one server in the list, you will be surprised to see the loop will run ok but
-it will stop after the one.
+it will stop after the first iteration.
 
 To find out why, read `man ssh`, specifically this part:
 
-* -n      Redirects stdin from /dev/null (actually, prevents reading from stdin).* 
+> -n      Redirects stdin from /dev/null (actually, prevents reading from stdin).
 
-This means without `-n` the ssh client will `eat` the whole STDIN! Adding `ssh -n ` will solve the problem. 
-Another option, after you understood the problem, 
+This means without `-n` the ssh client will *eat* the whole STDIN on the first iteration! 
+Adding `ssh -n ` will solve the problem. 
+Another option, in shell scripting style, 
 would be to use `ssh ... </dev/null` 
 forcing the ssh client to leave alone STDIN.
+
+
 
 

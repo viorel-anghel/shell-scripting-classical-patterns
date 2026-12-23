@@ -1,0 +1,10 @@
+  LV               VG  Attr       LSize    Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  base-100-disk-0  pve Vri---tz-k    8.00g data                                               
+  base-101-disk-0  pve Vri---tz-k    4.00m data                                               
+  base-101-disk-1  pve Vri---tz-k    8.00g data                                               
+  data             pve twi-aotz-- <167.06g             11.02  1.32                            
+  root             pve -wi-ao----   50.00g                                                    
+  swap             pve -wi-ao----    1.00g                                                    
+  vm-101-cloudinit pve Vwi-a-tz--    4.00m data        9.38                                   
+  vm-102-disk-0    pve Vwi-aotz--   20.00g data        52.44                                  
+  vm-103-disk-0    pve Vwi-aotz--  100.00g data        3.99                                   

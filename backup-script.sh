@@ -4,7 +4,7 @@ if [ "$1" ]
 then
   CONFIG_FILE="$1"
 else
-  echo "this requires an argument: the backup configuration file"
+  echo "$0 requires an argument: the backup configuration file"
   exit 1
 fi
 
