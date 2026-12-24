@@ -105,22 +105,22 @@ this requires an argument: the backup configuration file
 
 $ bash backup.sh backup-config 
 ### server1 root 22 /etc /root/backups/server1/etc
-RUN rsync -e ssh -l root -p 22 -i /root/.ssh/backup-rsa -avz --delete  server1:/etc/ /root/backups/server1/etc/
+RUN rsync -e "ssh -l root -p 22 -i /root/.ssh/backup-rsa" -avz --delete  server1:/etc/ /root/backups/server1/etc/
 
 ### server1 root 22 /root /root/backups/server1/root
-RUN rsync -e ssh -l root -p 22 -i /root/.ssh/backup-rsa -avz --delete  server1:/root/ /root/backups/server1/root/
+RUN rsync -e "ssh -l root -p 22 -i /root/.ssh/backup-rsa" -avz --delete  server1:/root/ /root/backups/server1/root/
 
 ### server2 backup_user 6922 /backup /root/backups/server2/backup
-RUN rsync -e ssh -l backup_user -p 6922 -i /root/.ssh/backup-rsa -avz --delete  server2:/backup/ /root/backups/server2/backup/
+RUN rsync -e "ssh -l backup_user -p 6922 -i /root/.ssh/backup-rsa" -avz --delete  server2:/backup/ /root/backups/server2/backup/
 
 ### remote-server root 22 /etc /root/backups/remote-server/etc
-RUN rsync -e ssh -l root -p 22 -i /root/.ssh/backup-rsa -avz --delete  remote-server:/etc/ /root/backups/remote-server/etc/
+RUN rsync -e "ssh -l root -p 22 -i /root/.ssh/backup-rsa" -avz --delete  remote-server:/etc/ /root/backups/remote-server/etc/
 
 ### remote-server root 22 /root /root/backups/remote-server/root
-RUN rsync -e ssh -l root -p 22 -i /root/.ssh/backup-rsa -avz --delete  remote-server:/root/ /root/backups/remote-server/root/
+RUN rsync -e "ssh -l root -p 22 -i /root/.ssh/backup-rsa" -avz --delete  remote-server:/root/ /root/backups/remote-server/root/
 
 ### remote-server root 22 /var/www /root/backups/remote-server/var/www
-RUN rsync -e ssh -l root -p 22 -i /root/.ssh/backup-rsa -avz --delete  remote-server:/var/www/ /root/backups/remote-server/var/www/
+RUN rsync -e "ssh -l root -p 22 -i /root/.ssh/backup-rsa" -avz --delete  remote-server:/var/www/ /root/backups/remote-server/var/www/
 
 ```
 
