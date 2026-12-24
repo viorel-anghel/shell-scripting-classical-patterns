@@ -196,6 +196,18 @@ There are two special keywords which may be used in all loops:
 - `continue` — resume the next iteration of the enclosing `for`, `while`, or `until` loop
 Those are usually combined with conditionals, and you will see them in action in the next chapters.
 
+### When to *for* and when to *while*
+
+Use `for` when the items are available upfront as a list, glob, or arguments.
+
+Use `while` when repetition depends on a condition, command success, 
+or reaching EOF while reading a stream.
+
+Sometimes, when you pass too many arguments to an external command (such as `for i in $(ls *.png)`), 
+you may encounter the error `Argument list too long`,
+because the kernel limits the total size of arguments + environment 
+(ARG_MAX, typically 1–2 MiB depending on the OS). 
+
 ## Functions
 
 The shell also has functions (or procedures with a return code); they can be defined

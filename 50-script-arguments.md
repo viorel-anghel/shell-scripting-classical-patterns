@@ -44,7 +44,10 @@ To give a variable a default value, while still letting the caller override it:
 ```
 [ "$BACKUP_LOCATION" ] || BACKUP_LOCATION="/backup"
 ```
-Read this as: if `BACKUP_LOCATION` is not already set, set it to `/backup`.
+Read this as *if the variable is set, OR else set it* — in more words:
+test whether `BACKUP_LOCATION` is defined and has non-zero length; 
+if that returns false, set it to `/backup`.
+
 Then you can call the script with or without that variable
 defined on the command line, as above.
 

@@ -2,6 +2,6 @@
 
 ## by Viorel Anghel Vang ( vang *@* hq.ro )
 
-### Revision 1.0 / Dec 2026
+### Revision 1.1 / Dec 2026
 
 
