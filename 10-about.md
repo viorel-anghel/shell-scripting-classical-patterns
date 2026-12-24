@@ -8,6 +8,7 @@ Also, it's going to be totally free, as a gift to you, my dear reader.
 There are other books on shell scripting, and I'm not going to repeat them by providing an exhaustive guide to this topic. Instead, I'll assume you already know a little bit, and I will discuss important and specific shell scripting techniques and my opinions.
 
 For example, I recommend at least browsing these free, open-source books from The Linux Documentation Project (tldp.org):
+
 - [Bash Guide for Beginners](https://tldp.org/LDP/Bash-Beginners-Guide/html/Bash-Beginners-Guide.html)
 - [BASH Programming - Introduction HOW-TO](https://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO.html)
 - [Advanced Bash-Scripting Guide](https://tldp.org/LDP/abs/html/)

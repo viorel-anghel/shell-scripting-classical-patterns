@@ -12,3 +12,5 @@
 7. [A complete and commented example](60-final-example.md)
 8. [Appendix: How to read man pages](70-anexa-how-to-man.md)
 9. [Appendix: How to use Linux command line](80-anexa-how-to-command-line.md)
+
+- [Copyright notice](90-copyright.md)
