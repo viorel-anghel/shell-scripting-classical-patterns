@@ -15,16 +15,16 @@ For example, I recommend at least browsing these free, open-source books from Th
 Some random notes for which I couldn't find a better place:
 
 - If you already know some shell scripting, jump straight to the chapter
-**The magic of *while read line* loop**. That's where the magic is ;-)
+[**The magic of *while read line* loop**](30-the-magic-while-read-line-loop.md). That's where the magic is ;-)
 - Even if I don't always specify it, I'm talking about the Bash shell, `/bin/bash`. Some examples might not work with `/bin/sh`, which is a simpler shell.
 - I know about the pedantic style suggested by [ShellCheck](https://www.shellcheck.net), and I choose when to use it and when not to. Do not send me complaints when I write `$var` instead of `"$var"` or even `"${var}"` — it's just plain ugly ;-)
 
 I'm not using some modern Bash constructs, for various reasons:
 
-- Arrays — usually you don't need them; see the chapter **The magic of *while read line* loop**.
+- Arrays — usually you don't need them; see the chapter [**The magic of *while read line* loop**](30-the-magic-while-read-line-loop.md).
 - Associative arrays — I recommend you try a *standard* programming language instead, like Python (Perl, anyone?)
 - Pattern matching — I'm fine with `grep` and `sed`, thank you. If you want to explore this, see `man bash`, *Pattern Matching*.
-- `[[ ... ]]` — the shell's internal expression evaluator. I'm fine with the old (external) `test` (also known as `[`). If you need this, see `man bash`, *CONDITIONAL EXPRESSIONS*.
+- `[[ ... ]]` — the shell's internal expression evaluator. I'm fine with the old (external) `test` (also known as `[ ... ]`). If you need this, see `man bash`, *CONDITIONAL EXPRESSIONS*.
 
 ## Whoami
 
