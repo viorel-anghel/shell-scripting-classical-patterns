@@ -1,14 +1,5 @@
 # Agent context — Shell Scripting Classical Patterns
 
-## Project
-
-This repository holds a book about shell scripting.
-
-- Working / proposed title: **Shell Scripting Classical Patterns**
-- Author drafts in **romgleza** (Romanian mixed with English)
-- Target language for the published text: **correct English**
-- Code identifiers, comments in examples, and agent notes: **English**
-
 ## How the agent helps
 
 1. **Translation (on request)**  
@@ -30,16 +21,6 @@ This repository holds a book about shell scripting.
 - Prefer POSIX-portable advice unless the text explicitly targets bash (or another shell).
 - Do not commit unless the author explicitly asks.
 - Prefer editing the relevant chapter/source files over dumping large rewrites only in chat, when the draft already lives in the repo.
-
-## Book outline (current sketch)
-
-From `README.md` — may change:
-
-0. About this book  
-1. Shell scripting intro  
-2. Useful tools (grep, sed, awk)  
-3. While read line  
-4. Splitting a line  
 
 ## Language notes
 
