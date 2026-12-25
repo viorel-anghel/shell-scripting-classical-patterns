@@ -66,7 +66,7 @@ function backup_one_dir() {
   echo
 }
 
-cat $CONFIG_FILE | while read line
+cat "$CONFIG_FILE" | while read line
 do
   # skip comment lines
   echo $line  | grep -q '^#' && continue
@@ -145,3 +145,7 @@ backups/
 ```
 
 
+
+---
+
+[Back to Table of Contents](05-TOC.md)

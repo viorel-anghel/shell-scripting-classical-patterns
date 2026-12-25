@@ -111,3 +111,7 @@ There is one very special case in which this will fail — do you know it?
 If the filesystem is full (or read-only), the redirect
 `grep pattern file.txt > /tmp/tmp_file` will fail.
 But the pipes will work since those are using a kernel buffer (in memory)!
+
+---
+
+[Back to Table of Contents](05-TOC.md)

@@ -203,11 +203,6 @@ Use `for` when the items are available upfront as a list, glob, or arguments.
 Use `while` when repetition depends on a condition, command success, 
 or reaching EOF while reading a stream.
 
-Sometimes, when you pass too many arguments to an external command (such as `for i in $(ls *.png)`), 
-you may encounter the error `Argument list too long`,
-because the kernel limits the total size of arguments + environment 
-(ARG_MAX, typically 1–2 MiB depending on the OS). 
-
 ## Functions
 
 The shell also has functions (or procedures with a return code); they can be defined
@@ -271,3 +266,7 @@ But you can process all of them, no matter how many, with a simple
 `for i in $* ...`.
 
 You can read more in `man bash`, under *Special Parameters*.
+
+---
+
+[Back to Table of Contents](05-TOC.md)

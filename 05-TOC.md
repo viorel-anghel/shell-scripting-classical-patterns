@@ -1,6 +1,7 @@
 # Table of Contents
 
-- [Title & Dedication](00-title.md)
+- [Title page](00-title.md)
+- [Dedication](02-dedication.md)
 
 0. [About this book](10-about.md)
 1. [The shell as a command interpreter](21-shell-command-interpreter.md)

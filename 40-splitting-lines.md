@@ -189,3 +189,7 @@ At first, it seems you could use the same `set -- $line` even when the separator
 not whitespace, by setting Bash's internal variable `IFS` (Internal Field Separator). 
 Unfortunately, in this case consecutive delimiters 
 are NOT collapsed into one, so it isn't much fun.
+
+---
+
+[Back to Table of Contents](05-TOC.md)

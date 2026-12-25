@@ -102,6 +102,8 @@ If you need `awk` in your shell scripts, consider learning it and using it stand
 
 > `find [options] [starting-dir] [expression]`
 
+See an example usage in chapter [The magic of *while read line* loop](30-the-magic-while-read-line-loop.md).
+
 ## Tr
 
 Translate (or delete) characters. You may do that with `sed`, but for some cases `tr` is simpler.
@@ -143,3 +145,7 @@ These are modern tools for processing JSON files (`jq`) and YAML files (`yq`).
 - create a directory — `mkdir`
 - delete an empty directory — `rmdir`
 - delete a non-empty directory — `rm -rf`
+
+---
+
+[Back to Table of Contents](05-TOC.md)

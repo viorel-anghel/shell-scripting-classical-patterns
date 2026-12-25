@@ -14,3 +14,7 @@ There are no links between man pages (as on the web), and at some point
 the `info` command was used for better navigation, but it didn't get much traction.
 
 Remember: for Bash built-in commands, use `man bash` or `help <command>`.
+
+---
+
+[Back to Table of Contents](05-TOC.md)

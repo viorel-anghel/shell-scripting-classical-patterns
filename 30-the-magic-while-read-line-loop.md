@@ -145,3 +145,40 @@ Adding `ssh -n ` will solve the problem.
 Another option, in shell scripting style, 
 would be to use `ssh ... </dev/null` 
 forcing the ssh client to leave STDIN alone.
+
+## Processing (too many) files
+
+When you want to process some files one by one, a normal pattern would be something like:
+
+```
+ls -1 *.png | while read line
+do
+  echo $line
+  # process the filename "$line"
+done
+```
+
+That is vulnerable to the error `Argument list too long` if you have many, many files (like tens of thousands):
+the argument list for `ls` will be huge, and the kernel limits the total size of arguments + environment
+(ARG_MAX, typically 1–2 MiB depending on the OS).
+
+To avoid this problem you can use the `find` command, something like:
+```
+find . -maxdepth 1 -type f -iname '*.png' | while read line
+do
+  echo $line
+  # process the filename "$line"
+done
+```
+`find` arguments:
+- the first one, `.` — the starting directory for finding files
+- `-maxdepth 1` — only one level deep (you may drop this if you want to recurse into all subdirectories)
+- `-type f` — search files (not directories, not other types)
+- `-iname '*.png'` — case-insensitive name matching (the single quotes prevent the shell from expanding `*.png` before `find` runs)
+
+Inside the while loop, it is sometimes useful to split `"$line"` into directory name, filename, and sometimes the file extension. Read the man pages for `dirname` and `basename` for this.
+
+
+---
+
+[Back to Table of Contents](05-TOC.md)

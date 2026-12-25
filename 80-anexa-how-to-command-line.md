@@ -8,3 +8,7 @@ the Linux distribution, the window manager, etc.
 - Arrow keys and Backspace — those are pretty basic.
 - Ctrl+R — the famous *reverse incremental search*. Hard to explain in words; you have to see it in action.
 - Ctrl+A, Ctrl+E — move to the beginning/end of the line.
+
+---
+
+[Back to Table of Contents](05-TOC.md)
