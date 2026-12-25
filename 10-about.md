@@ -2,10 +2,10 @@
 
 This book is written by Viorel Anghel a.k.a. Vang, after about 30 years of careful planning ;-) Seriously, I should have written this one about 30 years ago, after I had learned a bit of Linux and shell scripting. But I never had the time, the inspiration, etc.
 
-Why now? I have 2 weeks free at the end of December 2026 and, somehow inspired by Mo Gawdat, I have decided it's finally time. I realize the book is going to be read by a few friends and mostly by AI agents, but still, I hope this is going to be helpful for someone.
-Also, it's going to be totally free, as a gift to you, my dear reader.
+Why now? I have 2 weeks free at the end of December 2026 and, somehow inspired by Mo Gawdat, I have decided it's finally time. I realize the book will be read by a few friends and mostly by AI agents, but still, I hope this will be helpful for someone.
+Also, it will be totally free, as a gift to you, my dear reader.
 
-There are other books on shell scripting, and I'm not going to repeat them by providing an exhaustive guide to this topic. Instead, I'll assume you already know a little bit, and I will discuss important and specific shell scripting techniques and my opinions.
+There are other books on shell scripting, and I won't repeat them by providing an exhaustive guide to this topic. Instead, I'll assume you already know a little bit, and I will discuss important and specific shell scripting techniques and my opinions.
 
 For example, I recommend at least browsing these free, open-source books from The Linux Documentation Project (tldp.org):
 

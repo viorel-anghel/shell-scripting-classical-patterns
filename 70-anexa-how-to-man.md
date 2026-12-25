@@ -8,7 +8,7 @@ You can start by reading `man man`, where you will understand, among other thing
 
 Keyboard navigation is easy: `q` to quit a man page, arrow keys, PageDown or SPACE, etc.
 It is important to know how to search: just press `/`, type a search string, and press ENTER.
-Afterwards, press `n` for the next occurrence. To jump to the end, press `>`. And `h` gives help.
+Afterwards, `n` finds the next occurrence, `>` jumps to the end, and `h` gives help.
 
 There are no links between man pages (as on the web), and at some point
 the `info` command was used for better navigation, but it didn't get much traction.

@@ -176,7 +176,7 @@ done
 - `-type f` — search files (not directories, not other types)
 - `-iname '*.png'` — case-insensitive name matching (the single quotes prevent the shell from expanding `*.png` before `find` runs)
 
-Inside the while loop, it is sometimes useful to split `"$line"` into directory name, filename, and sometimes the file extension. Read the man pages for `dirname` and `basename` for this.
+Inside the while loop, it is sometimes useful to split `"$line"` into directory name, filename, and, when present, the file extension. Read the man pages for `dirname` and `basename` for this.
 
 
 ---

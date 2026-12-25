@@ -34,9 +34,9 @@ and then with a simple redirect you concatenate them:
 
 These will print the first (`head`) or the last (`tail`) lines in a file.
 By default 10 lines, but that can be changed with `-n number`.
-You can even use `-n` with a negative number.
+You can also use `-n` with a negative number.
 
-Even if not often used in shell scripting, it's worth remembering:
+Although not often used in shell scripting, it's worth remembering:
 with option `-f`, `tail` will *follow* the changes in a file (or even multiple files).
 
 ```
